@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Tarefas - SENAI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>GERENCIADOR DE TAREFAS</h1>
+    </header>
+
+    <main class="container">
+        <section class="left-panel">
+            <form id="task-form" class="task-form">
+                <div class="form-group">
+                    <input type="text" id="task-title" placeholder="Tarefa" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="task-user" placeholder="Responsável" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="task-desc" placeholder="Descrição" rows="4" required></textarea>
+                </div>
+
+                <div class="form-group-row">
+                    <label>Prioridade</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="priority" value="BAIXA" checked> Baixa</label>
+                        <label><input type="radio" name="priority" value="MÉDIA"> Média</label>
+                        <label><input type="radio" name="priority" value="ALTA"> Alta</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="task-date">Data Tarefa</label>
+                    <input type="date" id="task-date" required>
+                </div>
+
+                <button type="submit" class="btn-submit">ADICIONAR TAREFA</button>
+            </form>
+
+            <div class="status-counters-vertical">
+                <div class="status-counter-box">Aberto: <span id="count-aberto">0</span></div>
+                <div class="status-counter-box">Em Andamento: <span id="count-andamento">0</span></div>
+                <div class="status-counter-box">Finalizada: <span id="count-finalizada">0</span></div>
+            </div>
+        </section>
+
+        <section class="right-panel">
+            <div class="priority-panels">
+                <div class="priority-card bg-green">
+                    <h2>BAIXA <span id="prio-low-count">0</span></h2>
+                </div>
+                <div class="priority-card bg-yellow">
+                    <h2>MÉDIA <span id="prio-mid-count">0</span></h2>
+                </div>
+                <div class="priority-card bg-red">
+                    <h2>ALTA <span id="prio-high-count">0</span></h2>
+                </div>
+            </div>
+
+            <div class="board-columns">
+                <div class="column">
+                    <h2 class="column-title">Aberto</h2>
+                    <hr>
+                    <div class="task-list" id="list-aberto"></div>
+                </div>
+
+                <div class="column">
+                    <h2 class="column-title">Em Andamento</h2>
+                    <hr>
+                    <div class="task-list" id="list-andamento"></div>
+                </div>
+
+                <div class="column">
+                    <h2 class="column-title">Finalizada</h2>
+                    <hr>
+                    <div class="task-list" id="list-finalizada"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+     <script src="js/script.js"></script>
+</body>
+</html>
